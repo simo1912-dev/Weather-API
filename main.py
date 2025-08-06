@@ -4,9 +4,10 @@ import pandas as pd
 app = Flask(__name__)
 
 
+stations = pd.read_csv("data_small/stations.txt", skiprows=17)
 @app.route("/")  # this is a decorator: when someone visits /home in the browser run the home() func
 def home():
-    return render_template("home.html")
+    return render_template("home.html", data=stations.to_html())
 
 
 @app.route("/api/v1/<station>/<date>")
